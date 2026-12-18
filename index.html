@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- V156：星期六、日日期不換行並縮小週末內容字體 -->
+<!-- V157：記事本預設收合，需要時再展開 -->
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>麗卉待辦 V156</title>
+<title>麗卉待辦 V157</title>
 <style>
   :root{
     --bg:#fffafc; --card:#ffffff; --line:#ead9e2; --text:#2f3440; --muted:#7b8090;
@@ -625,11 +625,16 @@
   .swSectionHead b{font-size:20px;color:#3730a3;}
   .swTodayUnifiedHead{justify-content:flex-start;flex-wrap:nowrap}.swTodayUnifiedHead>div:last-child{margin-left:auto;display:flex!important;align-items:center;gap:10px;flex-wrap:nowrap!important}
   .swSectionHint{font-size:14px;color:#64748b;font-weight:900;}
-  .swNotepad{display:grid;gap:8px;padding:14px 16px;border:1px solid #dbe3ef;border-radius:20px;background:#fff;box-shadow:0 7px 20px rgba(71,85,105,.08);}
-  .swNotepadHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .swNotepad{display:block;padding:14px 16px;border:1px solid #dbe3ef;border-radius:20px;background:#fff;box-shadow:0 7px 20px rgba(71,85,105,.08);}
+  .swNotepadHead{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none;user-select:none;}
+  .swNotepadHead::-webkit-details-marker{display:none}
+  .swNotepadHead>span{margin-left:auto}
+  .swNotepadHead::after{content:'▶';color:#64748b;font-size:14px;font-weight:950;transition:transform .18s ease}
+  .swNotepad[open] .swNotepadHead::after{transform:rotate(90deg)}
   .swNotepadHead b{font-size:20px;color:#3730a3;}
   .swNotepadHead span{font-size:13px;color:#64748b;font-weight:900;}
-  .swNotepadGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .swNotepadGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px;}
+  .swNotepad:not([open])>.swNotepadGrid{display:none}
   .swNotepadBox{width:100%;min-height:calc(8 * 1.7em + 28px);resize:vertical;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#1e293b;padding:14px 15px;font-family:"Microsoft JhengHei","Noto Sans TC",Consolas,sans-serif;font-size:19px;font-weight:700;line-height:1.7;letter-spacing:.01em;outline:none;}
   .swNotepadBox:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(124,58,237,.12);}
   .swCompletedToggle{margin-left:auto;border:1px solid #c4b5fd;border-radius:999px;background:#f5f3ff;color:#6d28d9;padding:6px 11px;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap;}
@@ -749,7 +754,7 @@
   <section class="card">
     <div class="cardHead compact1cm">
       <div class="pageTitleRow" style="width:100%;">
-        <span class="pageTitleText">待辦清單 V156</span>
+        <span class="pageTitleText">待辦清單 V157</span>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <button class="supabaseTopBtn" id="supabaseTopToggle" type="button" aria-expanded="false">Supabase 設定</button>
           <div class="personSwitch" aria-label="使用者切換">
@@ -815,14 +820,14 @@
         </details>
       </div>
 
-      <div class="swNotepad" id="swNotepadSection">
-        <div class="swNotepadHead"><b>記事本</b><span>自動儲存・每天保留內容</span></div>
+      <details class="swNotepad" id="swNotepadSection">
+        <summary class="swNotepadHead"><b>記事本</b><span>自動儲存・每天保留內容</span></summary>
         <div class="swNotepadGrid">
           <textarea id="swDailyMemoBox" class="swNotepadBox" rows="8" placeholder="隨時記錄事情……"></textarea>
           <textarea id="swDailyMemoBox2" class="swNotepadBox" rows="8" placeholder="隨時記錄事情……"></textarea>
           <textarea id="swDailyMemoBox3" class="swNotepadBox" rows="8" placeholder="隨時記錄事情……"></textarea>
         </div>
-      </div>
+      </details>
 
       <div class="swSection" id="swMonthSection">
         <div class="swSectionHead"><b>月底／雙月</b><span class="swSectionHint" id="swMonthHint"></span></div>
